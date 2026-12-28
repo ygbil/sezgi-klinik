@@ -13,7 +13,7 @@ const base =
 const variants = {
   primary: "bg-primary text-white hover:bg-primary-hover",
   light: "border border-primary/60 bg-paper text-primary hover:bg-mist",
-  onDark: "rounded-full bg-teal text-white ring-1 ring-white/15 hover:bg-[#2d6a5f]",
+  onDark: "rounded-full bg-teal text-white ring-1 ring-white/15 hover:bg-teal-hover",
 };
 
 type Variant = keyof typeof variants;

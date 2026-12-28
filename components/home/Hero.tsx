@@ -8,7 +8,7 @@ const pointIcons = [ShieldCheck, Cpu, UserRoundCheck];
 
 export function Hero({ locale, t, cta }: { locale: Locale; t: Dictionary["hero"]; cta: string }) {
   return (
-    <section className="relative isolate bg-[#f6f6f6]">
+    <section className="relative isolate bg-studio">
       <div className="page-container pt-10 pb-8 lg:flex lg:min-h-144 lg:items-center lg:py-14">
         <div className="lg:max-w-[46%] xl:max-w-136">
           <h1 className="font-display text-hero font-bold text-primary">{t.title}</h1>
@@ -19,7 +19,7 @@ export function Hero({ locale, t, cta }: { locale: Locale; t: Dictionary["hero"]
               const Icon = pointIcons[i];
               return (
                 <li key={point} className="flex items-center gap-2.5 text-sm font-medium">
-                  <span className="grid size-9 place-items-center rounded-full border border-[#c9cfca] text-primary"><Icon aria-hidden="true" size={17} /></span>
+                  <span className="grid size-9 place-items-center rounded-full border border-outline text-primary"><Icon aria-hidden="true" size={17} /></span>
                   {point}
                 </li>
               );

@@ -78,15 +78,15 @@ export function ClinicForm({ kind, t, options, panel }: Props) {
   const control =
     "w-full rounded-full border bg-transparent px-5 text-base outline-offset-2 transition-colors " +
     (panel
-      ? "border-sage/60 text-white hover:border-white aria-invalid:border-[#ffb4ab] [color-scheme:dark] [&>option]:text-ink"
-      : "border-[#8d948c] text-ink hover:border-primary aria-invalid:border-danger");
-  const errorColor = panel ? "text-[#ffc9c2]" : "text-danger";
+      ? "border-sage/60 text-white hover:border-white aria-invalid:border-danger-on-dark [color-scheme:dark] [&>option]:text-ink"
+      : "border-field text-ink hover:border-primary aria-invalid:border-danger");
+  const errorColor = panel ? "text-danger-on-dark" : "text-danger";
 
   function field(name: FieldName, label: string, render: (props: Record<string, unknown>) => ReactNode) {
     const error = errors[name];
     return (
       <div>
-        <label htmlFor={name} className={`mb-1.5 block pl-2 text-sm font-medium ${panel ? "text-[#dbe6df]" : ""}`}>{label}</label>
+        <label htmlFor={name} className={`mb-1.5 block pl-2 text-sm font-medium ${panel ? "text-on-deep" : ""}`}>{label}</label>
         {render({
           id: name,
           name,
@@ -107,7 +107,7 @@ export function ClinicForm({ kind, t, options, panel }: Props) {
       <div ref={success} tabIndex={-1} role="status" className="grid min-h-72 place-content-center justify-items-center gap-3 py-6 text-center outline-none">
         <CircleCheck aria-hidden="true" size={52} className={panel ? "text-sage" : "text-teal"} />
         <h2 className="font-classic text-2xl">{t.successTitle}</h2>
-        <p className={`max-w-sm ${panel ? "text-[#dbe6df]" : "text-body"}`}>{t.successText}</p>
+        <p className={`max-w-sm ${panel ? "text-on-deep" : "text-body"}`}>{t.successText}</p>
         <Button variant={panel ? "onDark" : "light"} className="mt-3" onClick={() => setStatus("idle")}>{t.again}</Button>
       </div>
     );
@@ -121,7 +121,7 @@ export function ClinicForm({ kind, t, options, panel }: Props) {
           {panel.tabs.map(({ id, name }) => (
             <button key={id} type="button" aria-pressed={service === id}
               onClick={() => { setService(id); setErrors(({ department: _, ...rest }) => rest); }}
-              className={`-mb-px min-h-11 min-w-11 border-b-2 px-1 font-classic text-lg transition-colors ${service === id ? "border-white" : "border-transparent text-[#dbe6df] hover:border-sage hover:text-white"}`}>
+              className={`-mb-px min-h-11 min-w-11 border-b-2 px-1 font-classic text-lg transition-colors ${service === id ? "border-white" : "border-transparent text-on-deep hover:border-sage hover:text-white"}`}>
               {name}
             </button>
           ))}

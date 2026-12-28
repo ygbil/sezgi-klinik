@@ -11,7 +11,7 @@ const link = "inline-flex min-h-11 min-w-11 items-center gap-2.5 hover:text-whit
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { footer, pages, common, contactPage } = dict;
   return (
-    <footer className="on-dark bg-deep text-sm text-[#d5dfd8]">
+    <footer className="on-dark bg-deep text-sm text-on-deep">
       <div className="page-container grid gap-10 lg:gap-6 xl:gap-10 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-[1.25fr_1.25fr_1fr_0.9fr_1.1fr]">
         <div>
           <span className="text-white"><Logo /></span>

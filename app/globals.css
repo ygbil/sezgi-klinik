@@ -12,15 +12,23 @@
   --color-primary-hover: #275540;
   --color-deep: #122a1d;           /* üst şerit, alt bilgi, koyu kartlar */
   --color-teal: #22544b;           /* ikinci buton, yuvarlak vurgu */
+  --color-teal-hover: #2d6a5f;
+  --color-panel: #1e3a2b;          /* ana sayfadaki koyu randevu paneli */
+  --color-on-deep: #d5dfd8;        /* koyu zeminde normal yazı */
   --color-sage: #a9c4b5;           /* koyu zeminde açık yeşil yazı ve çizgi */
   --color-mist: #e3ebe4;           /* çok açık yeşil: ikon zemini */
   --color-cream: #f6f3ec;          /* bölüm zemini */
   --color-sand: #f0ece3;           /* krem üstünde kart */
   --color-paper: #fefdfb;          /* sayfa zemini */
+  --color-shell: #f5f1ee;          /* hakkımızda sayfasındaki açık kutular */
+  --color-studio: #f6f6f6;         /* ana sayfa fotoğrafının fon rengi */
   --color-line: #e2ded4;
+  --color-outline: #c9cfca;        /* ikon çerçevesi */
+  --color-field: #8d948c;          /* form alanı çerçevesi */
   --color-ink: #1c211e;
   --color-body: #59605b;
   --color-danger: #b3261e;
+  --color-danger-on-dark: #ffb4ab;
 
   /* Yazı: ana sayfa başlıkları Playfair, iç sayfa başlıkları Marcellus */
   --font-sans: "Inter Variable", system-ui, sans-serif;

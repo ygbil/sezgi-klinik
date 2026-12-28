@@ -21,7 +21,7 @@ export function Strip({ t }: { t: Dictionary["strip"] }) {
       </ul>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
         <p className="text-sm text-body">{t.devicesLabel}</p>
-        <ul className="flex flex-wrap gap-x-6 gap-y-1 font-display text-lg text-[#4b534d]">
+        <ul className="flex flex-wrap gap-x-6 gap-y-1 font-display text-lg text-body">
           {t.devices.map((name) => <li key={name}>{name}</li>)}
         </ul>
       </div>

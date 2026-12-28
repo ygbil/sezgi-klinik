@@ -29,7 +29,7 @@ export default async function HomePage({ params }: Props) {
       {/* Koyu yeşil randevu paneli */}
       <section aria-labelledby="booking" className="bg-cream">
         <div className="page-container">
-          <div className="on-dark rounded-panel bg-[#1e3a2b] px-5 py-9 text-white sm:px-10">
+          <div className="on-dark rounded-panel bg-panel px-5 py-9 text-white sm:px-10">
             <p className="eyebrow text-sage!">{t.booking.eyebrow}</p>
             <h2 id="booking" className="mt-1 mb-6 font-classic text-4xl">{t.booking.title}</h2>
             <ClinicForm kind="appointment" t={t.form} options={serviceOptions(t)} panel={t.booking} />

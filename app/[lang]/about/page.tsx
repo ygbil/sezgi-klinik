@@ -54,9 +54,9 @@ export default async function AboutPage({ params }: Props) {
           {/* Ölçüler yüzde: üç parça her genişlikte aynı hizada kalır */}
           <div className="relative mr-[30%] mb-[10%]">
             <Image src="/images/about-care.webp" alt={a.careAlt} width={450} height={566} sizes="(min-width: 1024px) 450px, 80vw" className="h-auto w-full rounded-photo" />
-            <span aria-hidden="true" className="absolute top-[15.500%] left-[85.500%] grid aspect-square w-[35%] place-items-center rounded-full bg-[#26534e] text-white"><Sparkle size={30} /></span>
+            <span aria-hidden="true" className="absolute top-[15.500%] left-[85.500%] grid aspect-square w-[35%] place-items-center rounded-full bg-teal text-white"><Sparkle size={30} /></span>
             <Image src="/images/about-laser.webp" alt={a.laserAlt} width={426} height={248} sizes="(min-width: 1024px) 460px, 80vw"
-              className="absolute top-[61%] left-[38%] h-auto w-[103%] max-w-none rounded-photo border-[10px] border-[#fdf6f4]" />
+              className="absolute top-[61%] left-[38%] h-auto w-[103%] max-w-none rounded-photo border-[10px] border-paper" />
           </div>
           <div>
             <p className="flex items-center gap-2.5 text-body"><span aria-hidden="true" className="size-2 bg-teal" />{a.whyEyebrow}</p>
@@ -82,12 +82,12 @@ export default async function AboutPage({ params }: Props) {
             <h2 id="popular" className="px-5 py-9 text-center font-classic text-title text-primary lg:text-[2.75rem]">{a.popular}</h2>
             <ul className="grid lg:grid-cols-2">
               {board.map(({ id, image, dark }, i) => (
-                <li key={id} className={`grid grid-cols-2 ${dark ? "on-dark bg-deep text-white" : "bg-[#f5f1ee]"}`}>
+                <li key={id} className={`grid grid-cols-2 ${dark ? "on-dark bg-deep text-white" : "bg-shell"}`}>
                   <Image src={image} alt="" width={332} height={323} sizes="(min-width: 1024px) 312px, 50vw" className={`aspect-square size-full object-cover ${i > 1 ? "order-2" : ""}`} />
                   <div className="flex flex-col items-center justify-center px-3 py-6 text-center sm:px-8">
                     <h3 className="font-classic text-xl sm:text-2xl">{t.services[id].name}</h3>
                     <span aria-hidden="true" className={`my-3 h-0.5 w-20 ${dark ? "bg-white" : "bg-primary"}`} />
-                    <p className={`text-sm max-sm:hidden ${dark ? "text-[#d5dfd8]" : "text-body"}`}>{t.services[id].text}</p>
+                    <p className={`text-sm max-sm:hidden ${dark ? "text-on-deep" : "text-body"}`}>{t.services[id].text}</p>
                     <Link href={`/${lang}/services/${id}`} aria-label={`${t.common.learnMore}: ${t.services[id].name}`} className="mt-1 inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-semibold underline decoration-1 underline-offset-6 hover:decoration-2">{t.common.learnMore}</Link>
                   </div>
                 </li>

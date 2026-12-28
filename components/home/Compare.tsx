@@ -47,8 +47,8 @@ function Slider({ item, label }: { item: Dictionary["compare"]["items"][number];
         <Image src={item.image} alt={item.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
         {/* Analiz katmanı: çizginin sağında kalan bölüm */}
         <div aria-hidden="true" className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${value}%)` }}>
-          <div className="absolute inset-0 bg-[#0f3a2c]/45 mix-blend-multiply" />
-          <svg viewBox="0 0 300 216" className="absolute inset-0 size-full" fill="none" stroke="#d9f2e4" strokeWidth="1.5" strokeLinecap="round">{layers[item.id]}</svg>
+          <div className="absolute inset-0 bg-primary/45 mix-blend-multiply" />
+          <svg viewBox="0 0 300 216" className="absolute inset-0 size-full" fill="none" stroke="var(--color-mist)" strokeWidth="1.5" strokeLinecap="round">{layers[item.id]}</svg>
           <span className="absolute right-2.5 bottom-2.5 rounded-full bg-deep px-3 py-1 text-xs font-medium text-white">{item.tag}</span>
         </div>
         <div aria-hidden="true" className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white" style={{ left: `${value}%` }}>
