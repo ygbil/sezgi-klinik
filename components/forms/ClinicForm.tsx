@@ -29,8 +29,11 @@ export function ClinicForm({ kind, t, options, panel }: Props) {
     if (options.some((option) => option.id === id)) setService(id!);
   }, [options]);
 
+  // Form yerine kısa bir mesaj gelince sayfa kısalır; mesaj ekranın ortasına getirilir
   useEffect(() => {
-    if (status === "sent") success.current?.focus();
+    if (status !== "sent") return;
+    success.current?.focus({ preventScroll: true });
+    success.current?.scrollIntoView({ block: "center" });
   }, [status]);
 
   const read = () => Object.fromEntries(new FormData(form.current!)) as FormValues;
