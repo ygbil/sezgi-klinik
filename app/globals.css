@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/*
+  STİL REHBERİ
+  Bütün renk, font, boşluk ve köşe değerleri burada tanımlı.
+  Kaynak: Aesthetic Clinic Website Design (Sara Ranjbar, CC BY 4.0).
+  Tek yeri değiştir, bütün site değişsin.
+*/
+@theme {
+  /* Renkler */
+  --color-primary: #1a3c2b;        /* koyu yeşil: butonlar, başlıklar */
+  --color-primary-hover: #275540;
+  --color-deep: #122a1d;           /* üst şerit, alt bilgi, koyu kartlar */
+  --color-teal: #22544b;           /* ikinci buton, yuvarlak vurgu */
+  --color-sage: #a9c4b5;           /* koyu zeminde açık yeşil yazı ve çizgi */
+  --color-mist: #e3ebe4;           /* çok açık yeşil: ikon zemini */
+  --color-cream: #f6f3ec;          /* bölüm zemini */
+  --color-sand: #f0ece3;           /* krem üstünde kart */
+  --color-paper: #fefdfb;          /* sayfa zemini */
+  --color-line: #e2ded4;
+  --color-ink: #1c211e;
+  --color-body: #59605b;
+  --color-danger: #b3261e;
+
+  /* Yazı: ana sayfa başlıkları Playfair, iç sayfa başlıkları Marcellus */
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Playfair Display Variable", Georgia, serif;
+  --font-classic: "Marcellus", Georgia, serif;
+  --text-hero: clamp(2.25rem, 1.65rem + 2.4vw, 3.5rem);
+  --text-hero--line-height: 1.18;
+  --text-page: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
+  --text-page--line-height: 1.15;
+  --text-title: clamp(1.75rem, 1.5rem + 1vw, 2.375rem);
+  --text-title--line-height: 1.22;
+  --text-card: 1.375rem;
+  --text-card--line-height: 1.3;
+
+  /* Köşeler */
+  --radius-control: 0.5rem;
+  --radius-card: 0.875rem;
+  --radius-photo: 1.5rem;
+  --radius-panel: 1.75rem;
+
+  /* Boşluk ve genişlik */
+  --spacing-section: clamp(3.75rem, 2.8rem + 3.8vw, 6rem);
+  --container-page: 78.125rem; /* 1250px */
+}
+
+:root { --header: 4.75rem; }
+@media (min-width: 64rem) { :root { --header: 5.5rem; } }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible { outline-color: #fff; }
+  button:not(:disabled), summary { cursor: pointer; }
+}
+
+/* Sayfa genişliği: ızgaralar bu kabın içinde kuruluyor */
+@utility page-container {
+  width: min(100% - 2.5rem, var(--container-page));
+  margin-inline: auto;
+}
+
+/* Bölüm başlığının üstündeki küçük yazı */
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-body);
+}
+
+@utility tour-sky {
+  background: linear-gradient(180deg, #e3ebe4 0%, #f1efe7 45%, #f6f3ec 100%);
+}
+
+/* Tur sahnesi yapışkan başlığın altında kalan alanı doldurur */
+@utility tour-screen {
+  position: sticky;
+  top: var(--header);
+  height: calc(100svh - var(--header));
+}
+
+/* 3D tur: her adım bir ekrandan biraz uzun; fazlalık, odada durma payı */
+@utility tour-step {
+  height: 130svh;
+  scroll-margin-top: calc(var(--header) - 6rem); /* html'deki scroll-padding'i başlık yüksekliğine indirir */
+}
+
+/* Kaydırınca beliren bölümler */
+.reveal-wait {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes page-enter {
+  from { opacity: 0.4; transform: translateY(10px); }
+}
+@keyframes pulse-dot {
+  50% { box-shadow: 0 0 0 7px rgb(169 196 181 / 0); }
+}
+.page-enter { animation: page-enter 0.35s ease-out; }
+.pulse-dot { box-shadow: 0 0 0 0 rgb(169 196 181 / 0.8); animation: pulse-dot 2s ease-out infinite; }
+
+/* SSS: açılınca artı işareti eksiye döner */
+details summary::-webkit-details-marker { display: none; }
+details[open] .faq-plus-v { transform: scaleY(0); }
+
+/* Hareketi azalt tercihi açıksa bütün animasyonlar kapanır */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal-wait { opacity: 1; transform: none; }
+}
