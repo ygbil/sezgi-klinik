@@ -2,7 +2,7 @@
 
 Web Tasarımının Temelleri dersi final projesi. Kurgusal bir akıllı kliniğin Türkçe ve İngilizce tanıtım sitesi.
 
-**Canlı site:** _(Vercel'e yüklenince eklenecek)_
+**Canlı site:** https://sezgi-klinik.vercel.app
 
 ## Tasarım
 
