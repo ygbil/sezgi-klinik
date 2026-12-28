@@ -1,3 +1,4 @@
+import { logoPaths } from "@/lib/site";
 import * as THREE from "three";
 import { Builder, clamp, palette, Screen, font, smooth, type Materials } from "./kit";
 import { rooms } from "./stops";
@@ -94,22 +95,19 @@ export function createBuilding(materials: Materials, brand: string) {
   sign.draw((c, w, h) => {
     c.fillStyle = palette.white;
     c.fillRect(0, 0, w, h);
-    c.fillStyle = palette.primary;
-    c.beginPath();
-    c.roundRect(60, 42, 116, 116, 28);
-    c.fill();
-    c.strokeStyle = palette.white;
-    c.lineWidth = 9;
+    c.strokeStyle = palette.primary;
     c.lineCap = c.lineJoin = "round";
-    c.translate(60, 42);
-    c.scale(2.9, 2.9);
-    c.lineWidth = 3;
-    c.stroke(new Path2D("M6 21h6.5c2 0 2.200-9.500 7.500-9.500 3.400 0 5 1.800 5 4 0 6-10 3.400-10 9.400 0 2.300 1.900 3.900 5 3.900 5.300 0 5.500-7.800 7.500-7.800H34"));
+    c.translate(58, 40);
+    c.scale(3.2, 3.2);
+    c.lineWidth = 2.6;
+    c.stroke(new Path2D(logoPaths.frame));
+    c.lineWidth = 2.2;
+    c.stroke(new Path2D(logoPaths.lines));
     c.setTransform(1, 0, 0, 1, 0, 0);
-    c.fillStyle = palette.ink;
-    c.font = font(104);
+    c.fillStyle = palette.primary;
+    c.font = '122px "Marcellus"';
     c.textBaseline = "middle";
-    c.fillText(brand, 214, h / 2 + 6);
+    c.fillText(brand, 236, h / 2 + 6);
   });
   sign.mesh.position.set(0, 1, 9.41);
   group.add(sign.mesh);

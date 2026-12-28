@@ -46,7 +46,7 @@ export function ClinicTour({ locale, t, page, cta }: Props) {
       stopWaiting();
       try {
         const { createTour } = await import("./scene");
-        await document.fonts.load('600 32px "Inter Variable"');
+        await Promise.all([document.fonts.load('600 32px "Inter Variable"'), document.fonts.load('122px "Marcellus"')]);
         if (cancelled) return;
         tour.current = createTour(surface, {
           brand: site.name,

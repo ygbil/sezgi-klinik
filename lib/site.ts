@@ -15,3 +15,9 @@ export const site = {
 export const navPages = ["about", "services", "tour", "contact"] as const;
 export const subPages = ["about", "services", "tour", "contact", "appointment"] as const;
 export type SubPage = (typeof subPages)[number];
+
+/** Marka işaretinin çizgileri (44x38'lik alanda). Logo ve 3D binanın tabelası aynı çizimi kullanır. */
+export const logoPaths = {
+  frame: "M3 3h38L22 35Z",
+  lines: "M11 11h7l2.500-4 4 8.500 2.500-4.500h6M15.500 20h13M18.500 25h7",
+};
